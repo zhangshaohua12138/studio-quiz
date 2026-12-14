@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF9F5">
 <title>知识竞答 · 工作室</title>
-<meta name="description" content="可编辑题库的答题工具：单选题、多选题、判断题，单题计时、逐题回顾、成绩卡，数据只存本机浏览器。">
+<meta name="description" content="可编辑题库的答题工具：单选题、多选题、判断题，单题计时、逐题回顾、成绩卡，成绩存服务器，换设备也能看。">
 <meta name="application-name" content="知识竞答">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="知识竞答">
 <link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CC785C'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='8' y='18' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='18' width='6' height='6' fill='none' stroke='%23FAF9F5' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261214a">
-<link rel="stylesheet" href="assets/tool.css?v=20261214a">
-<link rel="stylesheet" href="assets/tool-quiz.css?v=20261214a">
+<link rel="stylesheet" href="assets/style.css?v=20261214l">
+<link rel="stylesheet" href="assets/tool.css?v=20261214l">
+<link rel="stylesheet" href="assets/tool-quiz.css?v=20261214l">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -52,9 +52,9 @@
 
     <section class="qz-hero">
       <h1>知识竞答，<em>题库随你改</em></h1>
-      <p class="lede">一台手机就能答的活动小工具。题库用 JSON 粘贴或导入文件，支持单选、多选、判断三种题型；答完出成绩、逐题回顾和一张可下载的成绩卡。默认数据只存在本机，接上接口后可汇总到服务器。</p>
+      <p class="lede">一台手机就能答的活动小工具。题库用 JSON 粘贴或导入文件，支持单选、多选、判断三种题型；答完出成绩、逐题回顾和一张可下载的成绩卡。成绩实时汇总到服务器，换设备也能看。</p>
       <div class="qz-tags">
-        <span class="qz-tag" id="storeMode">本地模式</span>
+        <span class="qz-tag" id="storeMode">检查中</span>
         <span class="qz-tag">题库 <b id="tagCount">5</b> 题</span>
         <span class="qz-tag">题型 <b>单选 / 多选 / 判断</b></span>
         <span class="qz-tag">单题计时 <b id="tagTimer">15s</b></span>
@@ -236,7 +236,7 @@
           <!-- 历次成绩放到底层容器外面：即使本次没有结果，历史记录也一直看得到 -->
           <div class="qz-sec">
             <h3><span class="n">05</span>历次成绩</h3>
-            <p>本地模式存在本机，云端模式汇总所有人；表里最多显示最近 20 条，最高分按全部记录算。</p>
+            <p>已连接时汇总所有人，本地模式（离线）只算本机；表里最多显示最近 20 条，最高分按全部记录算。</p>
             <div id="historyWrap"></div>
             <div class="btn-row">
               <button class="btn ghost sm" type="button" id="btnClearRecords">清空成绩记录</button>
@@ -268,7 +268,7 @@
             <section>
               <h4>注意</h4>
               <ul>
-                <li>题库、规则、成绩全部存在本机浏览器，换设备或清缓存会丢，重要题库请先导出 JSON。</li>
+                <li>题库、规则、成绩都存在服务器，换设备也在；没网时自动改存本机，重要题库仍建议导出 JSON 留底。</li>
                 <li>「演示红包」只是界面演示，不接支付、不发钱。</li>
                 <li>多选题漏选算错，不给部分分；需要部分给分请自行改判定逻辑。</li>
                 <li>打印请用浏览器打印（Ctrl/⌘+P），选 A4、纵向、边距默认。</li>
@@ -294,8 +294,9 @@
 
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 
-<script src="assets/main.js?v=20261214a"></script>
-<script src="assets/store-quiz.js?v=20261214a"></script>
-<script src="assets/tool-quiz.js?v=20261214a"></script>
+<script src="assets/main.js?v=20261214l"></script>
+<script src="assets/studio-store.js?v=20261214l"></script>
+<script src="assets/store-quiz.js?v=20261214l"></script>
+<script src="assets/tool-quiz.js?v=20261214l"></script>
 </body>
 </html>

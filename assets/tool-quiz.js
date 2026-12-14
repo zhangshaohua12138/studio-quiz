@@ -607,7 +607,7 @@
     renderHistory();   // 没成绩时也要刷历史区，否则清空后表格还留着旧行
     var best = 0;
     state.records.forEach(function(r){ if (r.score > best) best = r.score; });
-    var scope = store.status() === "remote" ? "全员最高" : "本机最高";
+    var scope = store.mode() === "remote" ? "全员最高" : "本机最高";
     $("tabMeta").textContent = state.records.length ? scope + " " + best + " 分" : scope + " —";
   }
 
@@ -1001,7 +1001,7 @@
   function paintStoreMode(){
     var el = $("storeMode");
     if (!el) return;
-    var s = store.status();
+    var s = store.phase ? store.phase() : store.mode();
     var text = s === "remote" ? "已连接 · 汇总到服务器"
              : s === "connecting" ? "正在连接…"
              : s === "fallback" ? "本地模式 · 服务器不可用"
