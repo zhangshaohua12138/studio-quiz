@@ -1,13 +1,14 @@
 {
-  "name": "答题 H5 演示 · 工作室",
-  "short_name": "答题 H5 演示",
+  "name": "知识竞答 · 工作室",
+  "short_name": "知识竞答",
+  "description": "可编辑题库的答题工具：单选、多选、判断，单题计时、逐题回顾、成绩卡。数据只存本机浏览器。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#05070A",
-  "theme_color": "#05070A",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
   "icons": [
     {
       "src": "assets/app-icon-192.png",
