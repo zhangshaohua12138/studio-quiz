@@ -186,6 +186,8 @@
 .qz-sec h3 .n { color: var(--accent-text); }
 .qz-sec > p { font-size: 13.5px; line-height: 1.8; color: var(--muted); margin: 0 0 12px; }
 .qz-sec > p code { font-family: var(--mono); font-size: 12px; background: rgba(20,20,19,.05); padding: 1px 4px; }
+/* 正文里的行内跳转链接同样给足 44px 可点区（A9）：用上下内边距撑高，不改变行距观感 */
+.qz-sec > p a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin: 0 -4px; }
 
 .qz-config-meta { border: 1px solid var(--line); }
 .qz-config-meta > div {
@@ -397,7 +399,7 @@
 .qz-link {
   flex: none;
   padding: 6px 10px;
-  min-height: 36px;
+  min-height: 44px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: transparent;

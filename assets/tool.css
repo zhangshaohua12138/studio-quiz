@@ -31,7 +31,7 @@
 .field{margin-bottom:12px}
 .field > label{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
   color:var(--muted); margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%; padding:9px 10px; background:var(--bg-2); border:1px solid var(--line);
+.field input,.field textarea,.field select{width:100%; min-height:44px; padding:9px 10px; background:var(--bg-2); border:1px solid var(--line);
   color:var(--ink); font-family:var(--sans); font-size:14px; border-radius:8px; transition:border-color .2s, box-shadow .2s}
 .field textarea{min-height:128px; resize:vertical; line-height:1.75; font-family:var(--mono); font-size:12.5px}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
@@ -41,7 +41,7 @@
 .check input{width:14px; height:14px; accent-color:var(--accent); flex:0 0 auto}
 
 /* ---------- 按钮 ---------- */
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border:1px solid transparent;
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:10px 16px; border:1px solid transparent;
   border-radius:8px; background:var(--accent-strong); color:var(--btn-ink);
   font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:.02em; cursor:pointer;
   transition:filter .2s, transform .2s, border-color .2s, color .2s, background .2s}
@@ -58,12 +58,13 @@
 /* ---------- 小工具互通 ---------- */
 .tool-switch{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:26px; padding-top:20px; border-top:1px solid var(--line)}
 .tool-switch .lb{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-right:4px}
-.tool-switch a{font-size:12.5px; padding:6px 10px; border:1px solid var(--line); color:var(--ink-soft); text-decoration:none; background:var(--surface); transition:.2s}
+.tool-switch a{display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; font-size:12.5px; padding:6px 10px; border:1px solid var(--line); color:var(--ink-soft); text-decoration:none; background:var(--surface); transition:.2s}
 .tool-switch a:hover,.tool-switch a:focus-visible{border-color:var(--accent); color:var(--accent-hover-text); background:var(--accent-soft)}
 .tool-switch a[aria-current="page"]{border-color:var(--accent); color:var(--accent-text); background:var(--accent-soft)}
 .tool-switch .tool-print{margin-left:auto}
 @media (max-width:720px){
-  .tool-switch{flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch}
+  .tool-switch{flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch; align-items:stretch}
+  .tool-switch .lb{display:inline-flex; align-items:center; min-height:44px}
   .tool-switch .lb,.tool-switch a,.tool-switch .tool-print{flex:0 0 auto}
   .tool-switch .tool-print{margin-left:0; width:auto}
 }
@@ -176,7 +177,7 @@ html[data-theme="light"] .ph{background:linear-gradient(160deg,#E8E0D2,#C9C1B4 2
 .ph-field input::placeholder{color:#5C7288}
 .ph-field input:focus,.ph-field select:focus{outline:none; border-color:#E08D72; box-shadow:0 0 0 3px rgba(224,141,114,.14)}
 .ph-field select option{background:#0B1118; color:#FAF9F5}
-.ph-btn{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:7px; width:100%; padding:11px 12px;
+.ph-btn{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:44px; padding:11px 12px;
   border:0; border-radius:3px; background:var(--accent-strong); color:#181715;
   font-family:var(--sans); font-size:12.5px; font-weight:600; cursor:pointer}
 .ph-btn:hover{filter:brightness(1.07)}
