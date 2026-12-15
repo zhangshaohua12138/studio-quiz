@@ -45,7 +45,7 @@
 
 .qz-kicker {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--accent); margin: 6px 0 8px;
+  color: var(--accent-text); margin: 6px 0 8px;
 }
 .qz-title { font-size: 22px; line-height: 1.4; margin: 0 0 8px; font-weight: 700; }
 .qz-sub { font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0 0 14px; }
@@ -67,7 +67,7 @@
   font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--muted);
   margin-bottom: 8px;
 }
-.qz-head b { color: var(--accent); font-size: 15px; }
+.qz-head b { color: var(--accent-text); font-size: 15px; }
 .qz-track { display: flex; gap: 3px; margin-bottom: 8px; }
 .qz-track i {
   flex: 1; height: 4px; background: var(--line); border-radius: 2px;
@@ -84,7 +84,7 @@
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted); margin: 0 0 8px;
 }
-.qz-type b { color: var(--accent); letter-spacing: .08em; }
+.qz-type b { color: var(--accent-text); letter-spacing: .08em; }
 .qz-q { font-size: 18px; line-height: 1.7; margin: 0 0 14px; font-weight: 600; }
 
 .qz-opts { display: flex; flex-direction: column; gap: 8px; }
@@ -155,7 +155,7 @@
   border: 1px solid var(--accent); border-radius: 3px; background: rgba(204, 120, 92, .07);
 }
 .qz-prize.on { display: block; }
-.qz-prize span { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.qz-prize span { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
 .qz-prize b { display: block; font-size: 17px; margin: 3px 0 4px; }
 .qz-prize em { display: block; font-style: normal; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 
@@ -183,7 +183,7 @@
   font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
   margin: 0 0 10px; font-weight: 700;
 }
-.qz-sec h3 .n { color: var(--accent); }
+.qz-sec h3 .n { color: var(--accent-text); }
 .qz-sec > p { font-size: 13.5px; line-height: 1.8; color: var(--muted); margin: 0 0 12px; }
 .qz-sec > p code { font-family: var(--mono); font-size: 12px; background: rgba(20,20,19,.05); padding: 1px 4px; }
 
@@ -199,7 +199,7 @@
 .qz-bank { display: grid; gap: 8px; }
 .qz-bank-item { border: 1px solid var(--line); padding: 10px 12px; }
 .qz-bank-item .t { display: flex; gap: 8px; align-items: baseline; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
-.qz-bank-item .t span { color: var(--accent); }
+.qz-bank-item .t span { color: var(--accent-text); }
 .qz-bank-item p { margin: 0; font-size: 13px; line-height: 1.65; }
 
 .qz-status { font-size: 12.5px; line-height: 1.6; margin: 8px 0 0; min-height: 0; }
@@ -223,7 +223,7 @@
 .qz-review { display: grid; gap: 10px; }
 .qz-rev { border: 1px solid var(--line); padding: 12px; }
 .qz-rev-h { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 6px; }
-.qz-rev-h > span:first-child { color: var(--accent); }
+.qz-rev-h > span:first-child { color: var(--accent-text); }
 .qz-rev-q { margin: 0 0 6px; font-size: 13.5px; line-height: 1.65; font-weight: 600; }
 .qz-rev-a { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 .qz-rev-a .right { color: #2F5E45; }
@@ -247,10 +247,10 @@
 }
 
 .qz-help { display: grid; gap: 22px; }
-.qz-help h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; color: var(--accent); }
+.qz-help h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; color: var(--accent-text); }
 .qz-help ul { margin: 0; padding-left: 18px; }
 .qz-help li { font-size: 13.5px; line-height: 1.85; color: var(--ink); margin-bottom: 4px; }
-.qz-help a { color: var(--accent); }
+.qz-help a { color: var(--accent-text); }
 
 /* ---------- 弹层 ---------- */
 .qz-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 20, 19, .55); }
@@ -401,7 +401,7 @@
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   font: inherit;
   font-size: 13px;
   cursor: pointer;

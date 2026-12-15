@@ -1,5 +1,5 @@
 /* 离线缓存：知识竞答 */
-var CACHE = "studio-quiz-20261215c";
+var CACHE = "studio-quiz-20261215d";
 var ASSETS = [
   "./",
   "./index.html",
