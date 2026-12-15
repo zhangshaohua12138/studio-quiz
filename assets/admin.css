@@ -1,0 +1,115 @@
+/* 知识竞答 · 后台页样式
+   只写 ad-* 前缀的类；已有的 .btn/.field/.wrap/.card 等沿用 style.css / tool.css。 */
+
+/* ---------- 口令闸门 ---------- */
+.ad-gate {
+  max-width: 480px;
+  margin: 28px auto 0;
+  padding: 26px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.ad-gate .ad-gate-h {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.ad-gate p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.ad-gate .field { margin-bottom: 14px; }
+.ad-gate-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ad-hint { font-size: 13px; color: var(--muted); }
+
+/* ---------- 两列工作台 ---------- */
+.ad-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 920px) { .ad-cols { grid-template-columns: minmax(0, 1fr); } }
+
+.ad-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  padding: 20px 20px 18px;
+}
+.ad-card + .ad-card { margin-top: 22px; }
+.ad-card-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ad-card-h h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  margin: 0;
+}
+.ad-card-h .ad-sub { font-size: 13px; color: var(--muted); }
+.ad-card-act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+/* ---------- 指标卡 ---------- */
+.ad-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ad-kpis > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--paper) 82%, var(--bg, #faf9f5) 18%);
+}
+.ad-kpis > div > span { display: block; font-size: 13px; color: var(--muted); }
+.ad-kpis > div > b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 26px;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+/* ---------- 表单行 ---------- */
+.ad-row-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.ad-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 560px) { .ad-row-2, .ad-row-3 { grid-template-columns: minmax(0,1fr); } }
+
+/* ---------- 题目 / 奖项编辑行 ---------- */
+.ad-qlist, .ad-plist { display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow: auto; padding-right: 2px; }
+.ad-qlist .qz-empty, .ad-plist .qz-empty { padding: 24px 0; text-align: center; color: var(--muted); }
+
+/* ---------- 状态行 ---------- */
+.qz-status {
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.qz-status.is-ok { color: #2F6B47; }
+.qz-status.is-err { color: #B3492F; }
+
+/* ---------- 遮罩弹层 ---------- */
+.qz-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.qz-modal[hidden] { display: none; }
+.qz-modal::before { content: ""; position: absolute; inset: 0; background: rgba(30, 28, 24, .45); }
+.qz-modal-box {
+  position: relative;
+  width: min(420px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .16);
+}
+.qz-modal-box h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 20px; }
+.qz-modal-box p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.qz-modal-act { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* 深色主题：沿用 style.css 的 data-theme 变量，这里只补弹层遮罩的对比 */
+[data-theme="dark"] .qz-modal::before { background: rgba(0, 0, 0, .58); }
+[data-theme="dark"] .qz-status.is-ok { color: #8CC9A6; }
+[data-theme="dark"] .qz-status.is-err { color: #F09A80; }

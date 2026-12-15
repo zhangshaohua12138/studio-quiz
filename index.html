@@ -2,11 +2,11 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF9F5">
 <title>知识竞答 · 工作室</title>
-<meta name="description" content="可编辑题库的答题工具：单选题、多选题、判断题，单题计时、逐题回顾、成绩卡，成绩存服务器，换设备也能看。">
+<meta name="description" content="可编辑题库的答题活动 H5：单选、多选、判断，单题计时、逐题回顾、成绩卡；达标可抽奖，成绩与抽奖结果汇总到活动后台与大屏。">
 <meta name="application-name" content="知识竞答">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="知识竞答">
 <link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CC785C'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='8' y='18' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='18' width='6' height='6' fill='none' stroke='%23FAF9F5' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261214l">
-<link rel="stylesheet" href="assets/tool.css?v=20261214l">
-<link rel="stylesheet" href="assets/tool-quiz.css?v=20261214l">
+<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool-quiz.css?v=20261215c">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -36,8 +36,8 @@
     </a>
     <span class="app-title">知识竞答</span>
     <div class="nav-tools">
-      <a class="ghost-link" href="https://studio.jevious.top/">
-        <span>返回官网</span>
+      <a class="ghost-link" href="admin.html">
+        <span>活动后台</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
@@ -52,20 +52,20 @@
 
     <section class="qz-hero">
       <h1>知识竞答，<em>题库随你改</em></h1>
-      <p class="lede">一台手机就能答的活动小工具。题库用 JSON 粘贴或导入文件，支持单选、多选、判断三种题型；答完出成绩、逐题回顾和一张可下载的成绩卡。成绩实时汇总到服务器，换设备也能看。</p>
+      <p class="lede">一套能真上线办活动的答题 H5：题库与规则由活动后台配置，手机打开即答，交卷出分并入云端汇总；达到门槛可抽奖，抽奖结果进中奖名单；现场大屏展示本场次真实数据。</p>
       <div class="qz-tags">
         <span class="qz-tag" id="storeMode">检查中</span>
         <span class="qz-tag">题库 <b id="tagCount">5</b> 题</span>
         <span class="qz-tag">题型 <b>单选 / 多选 / 判断</b></span>
         <span class="qz-tag">单题计时 <b id="tagTimer">15s</b></span>
-        <span class="qz-tag">纯前端 · 零依赖</span>
+        <span class="qz-tag">抽奖门槛 <b id="tagThreshold">80 分</b></span>
       </div>
     </section>
 
     <div class="qz-stage">
       <!-- 手机：答题端 -->
       <aside class="qz-panel" aria-label="答题手机">
-        <div class="qz-panel-h"><b>答题人手机</b><span>演示端</span></div>
+        <div class="qz-panel-h"><b>答题人手机</b><span>活动端</span></div>
         <div class="ph">
           <div class="ph-screen" id="qzScreenBox">
 
@@ -73,14 +73,16 @@
             <section class="qz-screen is-on" id="quiz-start" aria-label="答题开始">
               <div class="qz-brand">
                 <span><i></i>知识竞答</span>
-                <span class="qz-badge">可编辑题库</span>
+                <span class="qz-badge">活动</span>
               </div>
-              <p class="qz-kicker">Quiz / Editable Bank</p>
+              <p class="qz-kicker">Quiz / Live Activity</p>
               <h2 class="qz-title" id="startTitle">知识竞答</h2>
               <p class="qz-sub" id="startSub">按顺序答题，答完自动出分。</p>
               <div class="qz-facts" id="startFacts"></div>
-              <p class="qz-foot">默认只存本机；接上接口后，成绩会汇总到服务器。</p>
+              <div class="qz-mine" id="mineBar" hidden></div>
+              <p class="qz-foot" id="startFoot">成绩会汇总到本场次；没有网络时先存在这台手机，恢复后自动上传。</p>
               <button class="ph-btn" type="button" id="btnStart">开始答题</button>
+              <p class="qz-err" id="startErr" role="alert"></p>
             </section>
 
             <!-- 答题 -->
@@ -91,7 +93,7 @@
               </div>
               <div class="qz-track" id="runTrack" aria-hidden="true"></div>
               <div class="qz-timer" id="runTimerBox" aria-hidden="true"><i id="runTimerBar"></i></div>
-              <p class="qz-type" id="runType">单选题 · 选 1 项</p>
+              <p class="qz-type" id="runType"><span class="mono" id="runStats" aria-hidden="true">1 / 5</span> · 单选题 · 选 1 项</p>
               <p class="qz-q" id="runQ"></p>
               <div class="qz-opts" id="runOpts" role="group" aria-label="选项"></div>
               <p class="qz-fb" id="runFb" role="status" aria-live="polite"></p>
@@ -109,29 +111,25 @@
                 <div class="qz-ring" id="resRing"><b id="resScore">0<i>分</i></b></div>
                 <p class="qz-res-title" id="resTitle">答完了</p>
                 <p class="qz-res-sub" id="resSub">用时 0 秒</p>
-                <div class="qz-stats">
-                  <div><span>答对</span><b id="resRight">0 / 5</b></div>
+                <div class="qz-stats" id="resStats" aria-label="成绩明细">
+                  <div><span>答对</span><b id="resRight">0 / 6</b></div>
                   <div><span>正确率</span><b id="resRate">0%</b></div>
                   <div><span>用时</span><b id="resUsed">0s</b></div>
                 </div>
-                <div class="qz-prize" id="resPrize">
-                  <span>Demo Reward · 演示</span>
-                  <b id="resPrizeAmt">¥1.00</b>
-                  <em>演示奖励，不会真的发放</em>
-                </div>
+                <div class="qz-prize" id="resPrize" aria-live="polite"></div>
                 <div class="qz-actions">
                   <button class="ph-btn" type="button" id="btnCard">生成成绩卡</button>
-                  <button class="ph-btn ghost" type="button" id="btnDraw">抽一次演示红包</button>
-                  <button class="ph-btn ghost" type="button" id="btnAgain">再做一次</button>
+                  <button class="ph-btn ghost" type="button" id="btnDraw" hidden>达标了，抽一次奖</button>
+                  <button class="ph-btn ghost" type="button" id="btnAgain" hidden>再做一次</button>
                 </div>
-                <p class="qz-note" id="resNote">演示红包只在本页显示，不涉及任何真实支付。</p>
+                <p class="qz-note" id="resNote">成绩与抽奖结果会记到本场次，可在活动后台查看。</p>
               </div>
             </section>
 
           </div>
         </div>
         <p class="hint" style="margin-top:12px;font-size:11px;line-height:1.7;color:var(--muted)">
-          真实活动里，这张码会投在公众号菜单、办事大厅屏幕或活动海报上，答完按门槛发奖。
+          真实活动里，这张码会印在活动海报、投在办事大厅屏幕上或发到群里，扫码即答。
         </p>
       </aside>
 
@@ -141,18 +139,24 @@
           <button type="button" role="tab" id="tabBtnBank" aria-selected="true" aria-controls="paneBank" data-pane="bank">题库</button>
           <button type="button" role="tab" id="tabBtnScore" aria-selected="false" aria-controls="paneScore" data-pane="score">成绩与回顾</button>
           <button type="button" role="tab" id="tabBtnHelp" aria-selected="false" aria-controls="paneHelp" data-pane="help">使用说明</button>
-          <span class="qz-tab-meta" id="tabMeta">本机最高 —</span>
+          <span class="qz-tab-meta" id="tabMeta">本场最高 —</span>
         </div>
 
         <!-- 题库 -->
         <div class="qz-pane" id="paneBank" role="tabpanel" aria-labelledby="tabBtnBank">
           <div class="qz-sec">
-            <h3><span class="n">01</span>题库 JSON</h3>
+            <h3><span class="n">01</span>本场配置</h3>
+            <p>这里显示当前场次生效的配置。正式活动请到<a href="admin.html">活动后台</a> 配置题库与规则，保存后这里自动更新。</p>
+            <div class="qz-config-meta" id="cfgMeta"></div>
+          </div>
+
+          <div class="qz-sec">
+            <h3><span class="n">02</span>题库 JSON</h3>
             <p>每道题包含 <code>type</code>（single 单选 / multi 多选 / judge 判断）、<code>q</code> 题干、<code>options</code> 选项数组、<code>answer</code> 正确项下标数组、<code>explain</code> 解析。<b>判断题</b>的选项固定为「正确 / 错误」。</p>
             <div class="field">
               <label for="bankJson">编辑区 · 粘贴后点「校验并应用」</label>
               <textarea id="bankJson" spellcheck="false" aria-describedby="bankStatus"></textarea>
-              <span class="hint">改坏了不要紧：点「恢复默认题库」可以随时还原。</span>
+              <span class="hint">改坏了不要紧：点「恢复内置题库」可以随时还原。</span>
             </div>
             <p class="qz-status" id="bankStatus"></p>
             <div class="btn-row">
@@ -164,30 +168,33 @@
             <div class="btn-row">
               <label class="btn ghost" for="fileImport" style="cursor:pointer">从文件导入</label>
               <input type="file" id="fileImport" accept=".json,application/json,text/plain" hidden>
-              <button class="btn ghost" type="button" id="btnDefault">恢复默认题库</button>
-              <button class="btn ghost" type="button" id="btnClearBank">清空题库</button>
+              <button class="btn ghost" type="button" id="btnDefault">恢复内置题库</button>
             </div>
           </div>
 
           <div class="qz-sec">
-            <h3><span class="n">02</span>当前题库</h3>
+            <h3><span class="n">03</span>当前题库</h3>
             <p id="bankSummary">—</p>
             <div class="qz-bank" id="bankList"></div>
           </div>
 
           <div class="qz-sec">
-            <h3><span class="n">03</span>答题规则</h3>
+            <h3><span class="n">04</span>答题规则</h3>
             <div class="field-row">
               <div class="field">
                 <label for="setTimer">单题计时</label>
                 <select id="setTimer">
-                  <option value="on">开启（超时自动判错）</option>
+                  <option value="on">开启（超时按未作答）</option>
                   <option value="off">关闭（不限时）</option>
                 </select>
               </div>
               <div class="field">
                 <label for="setLimit">每题秒数</label>
                 <input type="number" id="setLimit" min="5" max="300" step="5" value="15">
+              </div>
+              <div class="field">
+                <label for="setThreshold">抽奖门槛（分）</label>
+                <input type="number" id="setThreshold" min="0" max="100" step="5" value="80">
               </div>
             </div>
             <p class="qz-status" id="setStatus"></p>
@@ -233,10 +240,9 @@
 
           </div>
 
-          <!-- 历次成绩放到底层容器外面：即使本次没有结果，历史记录也一直看得到 -->
           <div class="qz-sec">
-            <h3><span class="n">05</span>历次成绩</h3>
-            <p>已连接时汇总所有人，本地模式（离线）只算本机；表里最多显示最近 20 条，最高分按全部记录算。</p>
+            <h3><span class="n">05</span>本场成绩</h3>
+            <p>已连接时汇总本场次所有人，离线时只算本机；表里最多显示最近 20 条，最高分按全部记录算。</p>
             <div id="historyWrap"></div>
             <div class="btn-row">
               <button class="btn ghost sm" type="button" id="btnClearRecords">清空成绩记录</button>
@@ -258,18 +264,20 @@
             <section>
               <h4>操作</h4>
               <ul>
-                <li>题库：粘贴 JSON 或「从文件导入」→「校验并应用」，页面会逐题检查字段。</li>
-                <li>答题：手机端从左到右依次作答；多选题按「确认答案」才判定。</li>
-                <li>跳过的题按未作答处理，右上角进度条会标成暗黄。</li>
-                <li>交卷前会弹一次确认，防止手滑。</li>
+                <li>办活动：打开「活动后台」→ 填口令 → 配置题库与规则 → 保存，活动链接即刻生效。</li>
+                <li>答题：按顺序作答；多选题按「确认答案」才判定；单选/判断点选即判定。</li>
+                <li>跳过的题按未作答处理，进度条标成暗黄，结果页显示「未作答」不计正确分。</li>
+                <li>交卷前会弹一次确认；达标后出现抽奖按钮，每台设备只能抽一次。</li>
                 <li>成绩页可生成 PNG 成绩卡；「成绩与回顾」里能打印 A4 成绩单。</li>
+                <li>要投屏：打开 <a href="board.html">数据大屏</a>（全屏投在会场屏幕上，展示本场次真实汇总）。</li>
               </ul>
             </section>
             <section>
               <h4>注意</h4>
               <ul>
-                <li>题库、规则、成绩都存在服务器，换设备也在；没网时自动改存本机，重要题库仍建议导出 JSON 留底。</li>
-                <li>「演示红包」只是界面演示，不接支付、不发钱。</li>
+                <li>题库、规则、成绩都存在服务器，换设备也在；没网时自动改存本机，恢复后自动上传。</li>
+                <li>抽奖只记录中奖名单，不接支付、不发真红包；奖品以活动后台的名单为准线下兑换。</li>
+                <li>奖品余量按「抽完为止」处理（以后台名单为准），不承诺并发下的严格限量。</li>
                 <li>多选题漏选算错，不给部分分；需要部分给分请自行改判定逻辑。</li>
                 <li>打印请用浏览器打印（Ctrl/⌘+P），选 A4、纵向、边距默认。</li>
               </ul>
@@ -282,6 +290,8 @@
     <div class="app-foot">
       <nav class="tool-switch" aria-label="更多演示">
         <span class="lb">更多小工具</span>
+        <a href="admin.html">活动后台</a>
+        <a href="board.html">数据大屏</a>
         <a href="https://zhangshaohua12138.github.io/studio-board/">实时大屏</a>
         <a href="https://zhangshaohua12138.github.io/studio-survey/">满意度问卷</a>
         <a href="https://zhangshaohua12138.github.io/studio-checkin/">扫码签到</a>
@@ -292,11 +302,24 @@
   </div>
 </main>
 
+<!-- 交卷确认：微信内置浏览器没有 alert/confirm，统一用 DOM 弹层 -->
+<div class="qz-modal" id="qzModal" hidden>
+  <div class="qz-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+    <h3 id="modalTitle">确定交卷？</h3>
+    <p id="modalBody"></p>
+    <div class="qz-modal-act">
+      <button class="btn ghost" type="button" id="modalCancel">再检查一下</button>
+      <button class="btn" type="button" id="modalOk">确定交卷</button>
+    </div>
+  </div>
+</div>
+
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 
-<script src="assets/main.js?v=20261214l"></script>
-<script src="assets/studio-store.js?v=20261214l"></script>
-<script src="assets/store-quiz.js?v=20261214l"></script>
-<script src="assets/tool-quiz.js?v=20261214l"></script>
+<script src="assets/main.js?v=20261215c"></script>
+<script src="assets/studio-store.js?v=20261215c"></script>
+<script src="assets/quiz-default.js?v=20261215c"></script>
+<script src="assets/store-quiz.js?v=20261215c"></script>
+<script src="assets/tool-quiz.js?v=20261215c"></script>
 </body>
 </html>

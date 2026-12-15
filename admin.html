@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F5">
+<title>活动后台 · 知识竞答</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool-quiz.css?v=20261215c">
+<link rel="stylesheet" href="assets/admin.css?v=20261215c">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="skip mono" href="#main">跳到正文</a>
+
+<header class="app-top">
+  <div class="wrap nav">
+    <a class="brand" href="https://studio.jevious.top/" aria-label="工作室 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30"/>
+        <rect x="8" y="8" width="6" height="6" fill="currentColor"/><rect x="18" y="8" width="6" height="6" fill="currentColor"/><rect x="8" y="18" width="6" height="6" fill="currentColor"/><rect x="18.9" y="18.9" width="4.2" height="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>
+        <span class="brand-name">工作室</span>
+        <span class="brand-sub">GOV / ENTERPRISE</span>
+      </span>
+    </a>
+    <span class="app-title">知识竞答 · 活动后台</span>
+    <div class="nav-tools">
+      <a class="ghost-link" href="index.html">
+        <span>答题端</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a class="ghost-link" href="board.html">
+        <span>数据大屏</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+  <div class="wrap">
+
+    <section class="qz-hero">
+      <h1>活动后台，<em>配题看数</em></h1>
+      <p class="lede">这里配置本场次的题库、规则与奖品，看实时成绩汇总，导出名单。配置保存后答题端立刻生效，不用改代码、不用重新发链接。</p>
+      <div class="qz-tags">
+        <span class="qz-tag" id="storeMode">检查中</span>
+        <span class="qz-tag">场次 <b id="tagSession">—</b></span>
+        <span class="qz-tag">口令 <b id="tagKey">未验证</b></span>
+      </div>
+    </section>
+
+    <!-- 口令 -->
+    <section class="ad-card" id="gateCard">
+      <h2><span class="n">00</span>连接口令</h2>
+      <p class="ad-hint">
+        口令由部署方在服务器 <code>.env</code> 的 <code>STUDIO_KEY</code> 里配置，本页不含任何口令；
+        输入后只作为请求头 <code>X-Studio-Key</code> 发给服务端，服务端返回 401/403 就说明口令不对。
+        口令只记在这台设备的浏览器里。
+      </p>
+      <div class="ad-gate">
+        <div class="field">
+          <label for="keyInput">口令</label>
+          <input type="password" id="keyInput" autocomplete="current-password" placeholder="粘贴部署方给你的口令">
+        </div>
+        <div class="ad-gate-act">
+          <button class="btn" type="button" id="btnKey">验证并进入</button>
+          <button class="btn ghost" type="button" id="btnForget">忘掉口令</button>
+        </div>
+      </div>
+      <p class="qz-status" id="keyStatus"></p>
+      <p class="ad-hint ad-warn" id="keyLock" hidden></p>
+    </section>
+
+    <!-- 配置 -->
+    <section class="ad-card" id="cfgCard" aria-label="配置">
+      <div class="ad-card-h">
+        <h2><span class="n">01</span>活动配置</h2>
+        <div class="ad-card-act">
+          <button class="btn ghost sm" type="button" id="btnLoad">从服务器重载</button>
+          <button class="btn sm" type="button" id="btnSave">保存并生效</button>
+        </div>
+      </div>
+      <p class="qz-status" id="saveStatus"></p>
+
+      <div class="field-row ad-row-2">
+        <div class="field">
+          <label for="cfgTitle">活动名称</label>
+          <input type="text" id="cfgTitle" maxlength="40" placeholder="例如：扫黑除恶知识竞答（第三场）">
+        </div>
+        <div class="field">
+          <label for="cfgDesc">副标题 / 说明</label>
+          <input type="text" id="cfgDesc" maxlength="80" placeholder="例如：每人一次，80 分以上可抽奖。">
+        </div>
+      </div>
+
+      <div class="field-row ad-row-3">
+        <div class="field">
+          <label for="cfgTimer">单题计时</label>
+          <select id="cfgTimer">
+            <option value="on">开启（超时按未作答）</option>
+            <option value="off">关闭（不限时）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgLimit">每题秒数（5–300）</label>
+          <input type="number" id="cfgLimit" min="5" max="300" step="5" value="15">
+        </div>
+        <div class="field">
+          <label for="cfgThreshold">抽奖门槛（0–100 分）</label>
+          <input type="number" id="cfgThreshold" min="0" max="100" step="5" value="80">
+        </div>
+      </div>
+
+      <div class="field-row ad-row-2">
+        <div class="field">
+          <label for="cfgStart">开始时间（留空=立即开始）</label>
+          <input type="datetime-local" id="cfgStart">
+        </div>
+        <div class="field">
+          <label for="cfgEnd">结束时间（留空=不自动结束）</label>
+          <input type="datetime-local" id="cfgEnd">
+        </div>
+      </div>
+
+      <h3 class="ad-sub"><span class="n">01.1</span>题目</h3>
+      <p class="ad-hint">每题可增删改。单选 / 多选题的选项至少 2 个；判断题的选项固定为「正确 / 错误」，只需选答案。多选题至少选 2 个正确答案。</p>
+      <div id="qEditor" class="ad-qlist"></div>
+      <div class="btn-row">
+        <button class="btn ghost sm" type="button" id="btnAddQ">+ 加一道题</button>
+        <button class="btn ghost sm" type="button" id="btnJson">用 JSON 编辑全部</button>
+        <button class="btn ghost sm" type="button" id="btnTemplate">套用示例题库</button>
+      </div>
+      <div class="field" id="jsonWrap" hidden>
+        <label for="cfgJson">题目 JSON（数组，或含 questions 的对象）</label>
+        <textarea id="cfgJson" spellcheck="false" style="min-height:260px"></textarea>
+        <span class="hint">点「校验并回填」把 JSON 转成下面的表单；校验不通过会逐条报错。</span>
+        <div class="btn-row">
+          <button class="btn ghost sm" type="button" id="btnJsonApply">校验并回填</button>
+          <button class="btn ghost sm" type="button" id="btnJsonSync">从表单导出 JSON</button>
+        </div>
+        <p class="qz-status" id="jsonStatus"></p>
+      </div>
+
+      <h3 class="ad-sub"><span class="n">01.2</span>奖品</h3>
+      <p class="ad-hint">奖品按「抽完为止」扣余量（以后台名单为准，不承诺并发下的严格限量）。权重越大越容易抽到；余量为 0 的奖项不再参与抽奖。</p>
+      <div id="prizeEditor" class="ad-plist"></div>
+      <div class="btn-row">
+        <button class="btn ghost sm" type="button" id="btnAddPrize">+ 加一个奖项</button>
+      </div>
+
+      <div class="ad-launch" id="launchBox" hidden>
+        <div>
+          <b>已生效</b>
+          <span>把这个链接发给参与人（扫码或复制到群里）：</span>
+          <code id="launchUrl">—</code>
+        </div>
+        <div class="btn-row" style="margin:0">
+          <button class="btn ghost sm" type="button" id="btnCopyUrl">复制链接</button>
+          <a class="btn ghost sm" href="index.html" id="btnOpenQuiz">打开答题端</a>
+          <a class="btn ghost sm" href="board.html">打开数据大屏</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 看板 -->
+    <section class="ad-card" id="dashCard" aria-label="看板">
+      <div class="ad-card-h">
+        <h2><span class="n">02</span>本场数据</h2>
+        <div class="ad-card-act">
+          <button class="btn ghost sm" type="button" id="btnRefresh">刷新</button>
+          <button class="btn ghost sm" type="button" id="btnCsv">导出 CSV</button>
+          <button class="btn ghost sm" type="button" id="btnClear">清空本场数据</button>
+        </div>
+      </div>
+      <p class="ad-hint" id="dashMeta">每 8 秒自动刷新一次；导出为 UTF-8 BOM 的 CSV，Excel 直接打开不乱码，手机号中间 4 位已打码。</p>
+
+      <div class="ad-kpis" id="kpis">
+        <div><span>参与人数</span><b id="kPeople">—</b></div>
+        <div><span>平均分</span><b id="kAvg">—</b></div>
+        <div><span>最高分</span><b id="kBest">—</b></div>
+        <div><span>达标人数</span><b id="kPass">—</b></div>
+        <div><span>中奖人数</span><b id="kDraw">—</b></div>
+      </div>
+
+      <div class="ad-cols">
+        <div>
+          <h3 class="ad-sub"><span class="n">02.1</span>成绩排行</h3>
+          <div id="rankWrap"><div class="qz-empty">还没有成绩。</div></div>
+        </div>
+        <div>
+          <h3 class="ad-sub"><span class="n">02.2</span>逐题正确率</h3>
+          <div id="qStatWrap"><div class="qz-empty">还没有成绩。</div></div>
+        </div>
+      </div>
+
+      <h3 class="ad-sub"><span class="n">02.3</span>最新交卷（脱敏）</h3>
+      <div id="feedWrap"><div class="qz-empty">还没有交卷记录。</div></div>
+
+      <h3 class="ad-sub"><span class="n">02.4</span>中奖名单</h3>
+      <div id="drawWrap"><div class="qz-empty">还没有人中奖。</div></div>
+    </section>
+
+    <div class="app-foot">
+      <nav class="tool-switch" aria-label="更多演示">
+        <span class="lb">更多小工具</span>
+        <a href="index.html">答题端</a>
+        <a href="board.html">数据大屏</a>
+        <a href="https://zhangshaohua12138.github.io/studio-board/">实时大屏</a>
+        <a href="https://zhangshaohua12138.github.io/studio-survey/">满意度问卷</a>
+        <a href="https://zhangshaohua12138.github.io/studio-checkin/">扫码签到</a>
+        <a href="https://studio.jevious.top/demo.html">全部小系统</a>
+      </nav>
+      <p class="app-copy">本页不含口令；口令只随请求头发送，验证以服务端 401/403 为准。</p>
+    </div>
+  </div>
+</main>
+
+<div class="qz-modal" id="adModal" hidden>
+  <div class="qz-modal-box" role="dialog" aria-modal="true" aria-labelledby="adModalTitle" aria-describedby="adModalBody">
+    <h3 id="adModalTitle">确定？</h3>
+    <p id="adModalBody"></p>
+    <div class="qz-modal-act">
+      <button class="btn ghost" type="button" id="adModalCancel">取消</button>
+      <button class="btn" type="button" id="adModalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/main.js?v=20261215c"></script>
+<script src="assets/studio-store.js?v=20261215c"></script>
+<script src="assets/store-quiz.js?v=20261215c"></script>
+<script src="assets/validate-config.js?v=20261215c"></script>
+<script src="assets/quiz-default.js?v=20261215c"></script>
+<script src="assets/admin.js?v=20261215c"></script>
+</body>
+</html>

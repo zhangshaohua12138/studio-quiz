@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="robots" content="noindex,nofollow">
+<title>知识竞答 · 实时数据大屏</title>
+<meta name="description" content="知识竞答现场大屏：参与人数、平均分、逐题正确率、排行榜与中奖名单，全部来自本场次真实数据。">
+<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool.css?v=20261215c">
+<link rel="stylesheet" href="assets/tool-board.css?v=20261215c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CC785C'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='8' y='18' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='18' width='6' height='6' fill='none' stroke='%23FAF9F5' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body class="brd-body">
+<a class="skip mono" href="#boardMain">跳到正文</a>
+
+<main id="boardMain" class="brd-wrap">
+  <header class="brd-head">
+    <div class="brd-head-l">
+      <p class="brd-kicker">知识竞答 · 实时数据</p>
+      <h1 class="brd-title" id="boardTitle">知识竞答</h1>
+    </div>
+    <div class="brd-head-r">
+      <span class="brd-live" id="boardLive"><i></i>检查中</span>
+      <span class="brd-clock mono" id="boardClock">--:--</span>
+      <button class="brd-btn" id="btnFull" type="button" title="全屏（F）">全屏</button>
+    </div>
+  </header>
+
+  <section class="brd-kpis" id="boardKpis" aria-label="核心指标">
+    <div class="brd-kpi"><span>参与人数</span><b id="kPeople">0</b><em>人</em></div>
+    <div class="brd-kpi"><span>平均分</span><b id="kAvg">0</b><em>分</em></div>
+    <div class="brd-kpi"><span>最高分</span><b id="kBest">0</b><em>分</em></div>
+    <div class="brd-kpi"><span>达标人数</span><b id="kPass">0</b><em>人</em></div>
+    <div class="brd-kpi"><span>已抽奖</span><b id="kDraw">0</b><em>人</em></div>
+  </section>
+
+  <section class="brd-cols">
+    <div class="brd-card brd-rank">
+      <div class="brd-card-h"><h2>排行榜</h2><span class="brd-sub" id="rankSub">按得分与用时排序</span></div>
+      <ol class="brd-list" id="rankList"></ol>
+      <p class="brd-empty" id="rankEmpty" hidden>还没有人交卷</p>
+    </div>
+
+    <div class="brd-card brd-feed">
+      <div class="brd-card-h"><h2>最新交卷</h2><span class="brd-sub">已脱敏</span></div>
+      <ul class="brd-list" id="feedList"></ul>
+      <p class="brd-empty" id="feedEmpty" hidden>等待第一份成绩</p>
+    </div>
+
+    <div class="brd-card brd-qstat">
+      <div class="brd-card-h"><h2>逐题正确率</h2><span class="brd-sub" id="qstatSub">按题号顺序</span></div>
+      <ul class="brd-list brd-qstat-list" id="qStatList"></ul>
+      <p class="brd-empty" id="qStatEmpty" hidden>暂无作答数据</p>
+    </div>
+
+    <div class="brd-card brd-draw">
+      <div class="brd-card-h"><h2>奖品余量</h2><span class="brd-sub">以后台名单为准</span></div>
+      <ul class="brd-list brd-prize-list" id="prizeList"></ul>
+      <p class="brd-empty" id="prizeEmpty" hidden>未配置奖项</p>
+    </div>
+  </section>
+
+  <footer class="brd-foot">
+    <span id="boardFoot">数据每 5–10 秒刷新一次</span>
+    <span class="mono" id="boardMeta"></span>
+  </footer>
+</main>
+
+<script src="assets/studio-store.js?v=20261215c"></script>
+<script src="assets/store-quiz.js?v=20261215c"></script>
+<script src="assets/board.js?v=20261215c"></script>
+</body>
+</html>
